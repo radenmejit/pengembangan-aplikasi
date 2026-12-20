@@ -1,0 +1,1409 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman pembelajaran SholatMu - belajar sholat secara bertahap dan interaktif.">
+  <title>Belajar SholatMu</title>
+
+  <style>
+    :root {
+      --navy: #12304a;
+      --blue: #246b91;
+      --blue-light: #eaf4f8;
+      --amber: #f2b544;
+      --bg: #f4f8fb;
+      --white: #ffffff;
+      --text: #203344;
+      --muted: #718394;
+      --border: #dce7ee;
+      --shadow: 0 8px 28px rgba(18, 48, 74, .08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* NAVBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--navy);
+      background: var(--amber);
+      font-size: 21px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: -4px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link,
+    .menu-toggle {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* LAYOUT */
+    .page-wrap {
+      width: min(1400px, 94%);
+      margin: 28px auto 60px;
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 96px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 0 10px 4px;
+    }
+
+    .sidebar-intro {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 10px 17px;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 7px;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 10px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--blue-light);
+    }
+
+    .nav-link.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .nav-number {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-link.active .nav-number {
+      background: var(--amber);
+      color: var(--navy);
+    }
+
+    .nav-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding-top: 3px;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      min-width: 0;
+    }
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: 22px;
+      color: var(--white);
+      background: linear-gradient(125deg, var(--navy), #246b91);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .welcome::after {
+      content: "☪";
+      position: absolute;
+      right: 30px;
+      top: -28px;
+      font-size: 170px;
+      color: rgba(255,255,255,.08);
+      line-height: 1;
+    }
+
+    .eyebrow {
+      color: var(--amber);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 11px;
+    }
+
+    .welcome h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      margin: 8px 0 10px;
+      max-width: 650px;
+    }
+
+    .welcome p {
+      color: rgba(255,255,255,.83);
+      max-width: 620px;
+      font-size: 14px;
+    }
+
+    /* PROGRESS */
+    .progress-area {
+      margin-top: 22px;
+      max-width: 430px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 7px;
+      color: rgba(255,255,255,.9);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      border-radius: inherit;
+      transition: width .3s;
+    }
+
+    /* LESSON */
+    .lesson {
+      display: none;
+      animation: appear .3s ease;
+    }
+
+    .lesson.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .lesson-heading {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px 27px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-kicker {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .lesson-heading h2 {
+      color: var(--navy);
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      margin: 5px 0 8px;
+    }
+
+    .lesson-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CONTENT CARD */
+    .content-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 17px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin: -7px 0 15px;
+    }
+
+    /* EMBED */
+    .embed-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 13px;
+      background: #edf3f6;
+      border: 1px solid var(--border);
+    }
+
+    .embed-frame.portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .embed-frame.square {
+      aspect-ratio: 1 / 1;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .embed-frame.video {
+      aspect-ratio: 16 / 9;
+    }
+
+    .embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .video-item {
+      min-width: 0;
+    }
+
+    .video-item h4 {
+      color: var(--navy);
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    /* RESOURCE BUTTONS */
+    .resource-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .resource-btn,
+    .lesson-control {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 17px;
+      cursor: pointer;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .resource-btn:hover,
+    .lesson-control:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .resource-btn.secondary {
+      color: var(--navy);
+      background: var(--blue-light);
+    }
+
+    .resource-btn.accent {
+      color: var(--navy);
+      background: var(--amber);
+    }
+
+    .resource-btn:focus-visible,
+    .nav-link:focus-visible,
+    .lesson-control:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .form-frame {
+      aspect-ratio: 4 / 5;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* NEXT PREVIOUS */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0 0;
+    }
+
+    .lesson-control:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px 10px 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page-wrap {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .welcome {
+        padding: 26px;
+      }
+
+      .content-card {
+        padding: 19px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        height: 64px;
+        padding: 0 4%;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .back-link {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .page-wrap {
+        display: block;
+        width: 92%;
+        margin-top: 17px;
+      }
+
+      .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 40;
+        top: 72px;
+        left: 4%;
+        right: 4%;
+        max-height: calc(100vh - 90px);
+        border-radius: 16px;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .welcome {
+        padding: 25px 21px;
+      }
+
+      .welcome::after {
+        right: 5px;
+        font-size: 115px;
+      }
+
+      .lesson-heading {
+        padding: 21px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .content-card {
+        padding: 17px;
+      }
+
+      .bottom-nav {
+        position: static;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand small {
+        display: none;
+      }
+
+      .welcome h1 {
+        font-size: 26px;
+      }
+
+      .resource-btn,
+      .lesson-control {
+        font-size: 12px;
+        padding: 9px 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Kembali ke halaman utama SholatMu">
+      <span class="brand-mark">☪</span>
+      <span>
+        SholatMu
+        <small>Ruang Belajar Sholat</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <button class="menu-toggle" id="menuToggle"
+        aria-expanded="false" aria-controls="sidebar">
+        ☰ Materi
+      </button>
+
+      <a class="back-link" href="index.html">
+        ← Halaman Utama
+      </a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <h2>Daftar Materi</h2>
+      <p class="sidebar-intro">
+        Pilih materi yang ingin kamu pelajari.
+      </p>
+
+      <ul class="nav-list">
+        <li>
+          <button class="nav-link active" data-target="lesson-1">
+            <span class="nav-number">01</span>
+            <span class="nav-text">Pengertian dan Hukum Dasar Sholat</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link" data-target="lesson-2">
+            <span class="nav-number">02</span>
+            <span class="nav-text">Syarat Sah Sholat</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link" data-target="lesson-3">
+            <span class="nav-number">03</span>
+            <span class="nav-text">Rukun Sholat</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link" data-target="lesson-4">
+            <span class="nav-number">04</span>
+            <span class="nav-text">Tata Cara Sholat</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link" data-target="lesson-5">
+            <span class="nav-number">05</span>
+            <span class="nav-text">Bacaan Sholat</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link" data-target="lesson-6">
+            <span class="nav-number">06</span>
+            <span class="nav-text">Pembatal Sholat</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- WELCOME -->
+      <section class="welcome">
+        <div class="eyebrow">Selamat datang di SholatMu</div>
+
+        <h1>Mari belajar dan perbaiki sholatmu.</h1>
+
+        <p>
+          Pelajari materi, simak video, kerjakan kuis, dan coba
+          permainan pembelajaran. Ikuti materi secara bertahap
+          sesuai kebutuhanmu.
+        </p>
+
+        <div class="progress-area">
+          <div class="progress-label">
+            <span>Materi yang dibuka</span>
+            <strong id="progressText">1 dari 6</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATERI 1 -->
+      <section class="lesson active" id="lesson-1">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 01</div>
+          <h2>Pengertian dan Hukum Dasar Sholat</h2>
+          <p>
+            Kenali pengertian sholat dan hukum dasar pelaksanaannya
+            sebelum mempelajari tata cara lebih lanjut.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <p class="section-note">
+            Pelajari bahan presentasi berikut sampai selesai.
+          </p>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdnUutZjM/uBOZpL8Orerkkc_ths_H9w/view?embed"
+              title="Pengertian dan Hukum Dasar Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnUutZjM/uBOZpL8Orerkkc_ths_H9w/view?utm_content=DAHdnUutZjM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- MATERI 2 -->
+      <section class="lesson" id="lesson-2">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 02</div>
+          <h2>Syarat Sah Sholat</h2>
+          <p>
+            Pelajari hal-hal yang harus dipenuhi agar sholat
+            dapat dilaksanakan dengan sah.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdneDx89s/yBrTzzurNAK9lUFBvyOVjg/view?embed"
+              title="Syarat Sah Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdneDx89s/yBrTzzurNAK9lUFBvyOVjg/view?utm_content=DAHdneDx89s&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">▶</span>
+            Video pembelajaran
+          </h3>
+
+          <div class="embed-frame video">
+            <iframe
+              src="https://www.youtube.com/embed/lIWToEZW5RI?si=YIAa3T90ZBuyIwRX"
+              title="Video Syarat Sah Sholat"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">✍</span>
+            Kuis pemahaman
+          </h3>
+
+          <p class="section-note">
+            Jawab pertanyaan untuk menguji pemahamanmu tentang
+            syarat sah sholat.
+          </p>
+
+          <div class="resource-actions">
+            <a class="resource-btn accent"
+              href="https://docs.google.com/forms/d/e/1FAIpQLScM4v4h2-yrH5BWF5CjbaO1XzQkh7gL10yaxRfIe7xJuSC4dw/viewform?usp=publish-editor"
+              target="_blank" rel="noopener">
+              Kerjakan kuis ↗
+            </a>
+
+            <a class="resource-btn secondary"
+              href="https://share.gemini.google/EVoGyfK9sE25"
+              target="_blank" rel="noopener">
+              Mainkan game ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- MATERI 3 -->
+      <section class="lesson" id="lesson-3">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 03</div>
+          <h2>Rukun Sholat</h2>
+          <p>
+            Kenali bagian-bagian pokok dalam sholat yang harus
+            dilaksanakan secara tertib.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdnbM8KwE/VAhS-XM8hTgmVD-zFTJxQA/view?embed"
+              title="Rukun Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnbM8KwE/VAhS-XM8hTgmVD-zFTJxQA/view?utm_content=DAHdnbM8KwE&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">▶</span>
+            Video pembelajaran
+          </h3>
+
+          <div class="embed-frame video">
+            <iframe
+              src="https://www.youtube.com/embed/guQFeeg3GkM?si=B1Sj903Xuz69Om3w"
+              title="Video Rukun Sholat"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">✍</span>
+            Kuis dan permainan
+          </h3>
+
+          <p class="section-note">
+            Selesaikan kuis, lalu coba permainan untuk menguatkan
+            pemahaman tentang rukun sholat.
+          </p>
+
+          <div class="resource-actions">
+            <a class="resource-btn accent"
+              href="https://docs.google.com/forms/d/e/1FAIpQLScXDje5eT9voecRJpKagdixqDDRkzlfyB6d31JwIEI9fRM_Kg/viewform?usp=publish-editor"
+              target="_blank" rel="noopener">
+              Kerjakan kuis ↗
+            </a>
+
+            <a class="resource-btn secondary"
+              href="https://share.gemini.google/UlXHaFQAmXbm"
+              target="_blank" rel="noopener">
+              Mainkan game ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- MATERI 4 -->
+      <section class="lesson" id="lesson-4">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 04</div>
+          <h2>Tata Cara Sholat</h2>
+          <p>
+            Pelajari urutan gerakan sholat melalui materi dan video
+            pada setiap bagian gerakan.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdnVflEos/MoDlwULAYvVCN3-JON84ew/view?embed"
+              title="Tata Cara Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnVflEos/MoDlwULAYvVCN3-JON84ew/view?utm_content=DAHdnVflEos&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">▶</span>
+            Video gerakan sholat
+          </h3>
+
+          <p class="section-note">
+            Pilih dan simak video gerakan berikut secara berurutan.
+          </p>
+
+          <div class="video-grid">
+
+            <div class="video-item">
+              <h4>1. Takbiratul Ihram</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/qQkUm5zckyc?si=89i4cnlA950n6FgS"
+                  title="Takbiratul Ihram" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>2. Bersedekap</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/SJyU2a898hw?si=EK1AtGt2xfAVIyjD"
+                  title="Bersedekap" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>3. Rukuk</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/HKqRJ0fsEKg?si=PfrZ8XyvhgQXbxFk"
+                  title="Rukuk" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>4. I'tidal</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/auMVOuKyKFY?si=B79xc6Gnj7mNB2M_"
+                  title="I'tidal" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>5. Sujud</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/UX17a32vtaM?si=R_BvNCBLP_C3MdfV"
+                  title="Sujud" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>6. Duduk di antara Dua Sujud</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/CeKlKNxptGc?si=xsErGZ-QiWfSfNiE"
+                  title="Duduk di antara dua sujud" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>7. Tasyahud Awal</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/m8Hgdnk5vyo?si=FpVDa5z4N5-NoN52"
+                  title="Tasyahud awal" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>8. Tasyahud Akhir</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/96FN9jY7NJ4?si=Wfl8u4o67wrL-UpZ"
+                  title="Tasyahud akhir" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>9. Salam</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/ruqoJReGKd0?si=Akz4xzZiLF6iXltO"
+                  title="Salam" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">✍</span>
+            Kuis dan permainan
+          </h3>
+
+          <p class="section-note">
+            Uji pemahamanmu tentang urutan dan praktik gerakan sholat.
+          </p>
+
+          <div class="resource-actions">
+            <a class="resource-btn accent"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdMT8Ld4uM4BDyY-mC0eu-F4c0rZ_RSYyrc2dvp63p0GjsV8Q/viewform?usp=publish-editor"
+              target="_blank" rel="noopener">
+              Kerjakan kuis ↗
+            </a>
+
+            <a class="resource-btn secondary"
+              href="https://share.gemini.google/E1QHI519RvVB"
+              target="_blank" rel="noopener">
+              Mainkan game ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- MATERI 5 -->
+      <section class="lesson" id="lesson-5">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 05</div>
+          <h2>Bacaan Sholat</h2>
+          <p>
+            Pelajari bacaan sholat melalui video agar lebih mudah
+            mengenali dan menghafalkannya.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdnv9BefU/6oN1So5VJQK5qrB_4BhJDA/view?embed"
+              title="Bacaan Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnv9BefU/6oN1So5VJQK5qrB_4BhJDA/view?utm_content=DAHdnv9BefU&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">▶</span>
+            Video bacaan sholat
+          </h3>
+
+          <p class="section-note">
+            Simak bacaan satu per satu dan latih pelafalannya.
+          </p>
+
+          <div class="video-grid">
+
+            <div class="video-item">
+              <h4>1. Doa Iftitah</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/KNrUGdvLEQk?si=fDvVcV1vnXLJ50p8"
+                  title="Doa Iftitah" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>2. Al-Fatihah</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/NIZwpxREgio?si=8xwjBYjc8IIOpzhP"
+                  title="Al-Fatihah" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>3. Surah Pendek</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/owMfFrxcLr8?si=oN0d_SmrjwEM0MbI"
+                  title="Surah pendek" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>4. Bacaan Rukuk</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/L-a0Wf5mb4w?si=mDxKW4x3jQC-oGUe"
+                  title="Bacaan rukuk" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>5. Bacaan I'tidal</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/SgzpHuc8srQ?si=x0jPJ3c_xdzvsHpT"
+                  title="Bacaan i'tidal" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>6. Bacaan Sujud</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/PkDNs6KiP10?si=zEO88f4V8lxuJ0HD"
+                  title="Bacaan sujud" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>7. Doa di antara Dua Sujud</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/cFlsCiOB1jA?si=sBn3EBHedCO8JAgM"
+                  title="Doa di antara dua sujud" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>8. Tasyahud Awal</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/SK8A21mecYU?si=hX6LW-F46MnozSON"
+                  title="Tasyahud awal" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="video-item">
+              <h4>9. Tasyahud Akhir</h4>
+              <div class="embed-frame video">
+                <iframe src="https://www.youtube.com/embed/xxYEVEZBRGI?si=iO0ZoGcwJYlAeTYs"
+                  title="Tasyahud akhir" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">✍</span>
+            Kuis dan permainan hafalan
+          </h3>
+
+          <p class="section-note">
+            Kerjakan kuis dan coba permainan untuk melatih hafalan
+            bacaan sholat.
+          </p>
+
+          <div class="resource-actions">
+            <a class="resource-btn accent"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdgTiWUqziUDVST8T7mRkzvOGbUjM6CzLy58JY7vn_t2vtK6A/viewform?usp=publish-editor"
+              target="_blank" rel="noopener">
+              Kerjakan kuis ↗
+            </a>
+          </div>
+
+          <div class="embed-frame square" style="margin-top:17px;">
+            <iframe
+              src="https://www.canva.com/design/DAHdnbStDCg/3_Ljz_dkNh2Rpf-XtoO-1w/view?embed"
+              title="Misi Hafalan Sholat: Lengkapi Bacaannya"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnbStDCg/3_Ljz_dkNh2Rpf-XtoO-1w/view?utm_content=DAHdnbStDCg&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka game di Canva ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- MATERI 6 -->
+      <section class="lesson" id="lesson-6">
+        <div class="lesson-heading">
+          <div class="lesson-kicker">Materi 06</div>
+          <h2>Pembatal Sholat</h2>
+          <p>
+            Kenali hal-hal yang dapat membatalkan sholat dan pelajari
+            materi melalui media berikut.
+          </p>
+        </div>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">📖</span>
+            Materi pembelajaran
+          </h3>
+
+          <div class="embed-frame portrait">
+            <iframe
+              src="https://www.canva.com/design/DAHdn7pxak0/QJZAQioB5zdldt3reTzzhw/view?embed"
+              title="Pembatal Sholat - Canva"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdn7pxak0/QJZAQioB5zdldt3reTzzhw/view?utm_content=DAHdn7pxak0&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka materi di Canva ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">▶</span>
+            Video pembelajaran
+          </h3>
+
+          <div class="embed-frame video">
+            <iframe
+              src="https://www.youtube.com/embed/xBLQkb6TOJs?si=9stQiMt2DBd70q2s"
+              title="Video Pembatal Sholat"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h3 class="section-title">
+            <span class="section-icon">✍</span>
+            Kuis dan permainan
+          </h3>
+
+          <p class="section-note">
+            Uji pemahamanmu dengan kuis dan permainan
+            "Batal atau Tidak Batal?".
+          </p>
+
+          <div class="resource-actions">
+            <a class="resource-btn accent"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSe3SM6H_EvGeZSd0nD67Obl5xv1Z0G_suuTvs7mUKayq1uD5Q/viewform?usp=publish-editor"
+              target="_blank" rel="noopener">
+              Kerjakan kuis ↗
+            </a>
+          </div>
+
+          <div class="embed-frame square" style="margin-top:17px;">
+            <iframe
+              src="https://www.canva.com/design/DAHdnG_krOo/hmfVXhXUIlMa4m3qyOnZQg/view?embed"
+              title="Game Batal atau Tidak Batal"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="resource-actions">
+            <a class="resource-btn secondary"
+              href="https://www.canva.com/design/DAHdnG_krOo/hmfVXhXUIlMa4m3qyOnZQg/view?utm_content=DAHdnG_krOo&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+              target="_blank" rel="noopener">
+              Buka game di Canva ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- NAVIGASI MATERI -->
+      <div class="bottom-nav">
+        <button class="lesson-control" id="prevLesson" disabled>
+          ← Materi sebelumnya
+        </button>
+
+        <button class="lesson-control" id="nextLesson">
+          Materi berikutnya →
+        </button>
+      </div>
+
+      <footer>
+        SholatMu · Pendidikan Agama Islam · 2026/2027
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const lessonSections = [
+      ...document.querySelectorAll(".lesson")
+    ];
+
+    const navButtons = [
+      ...document.querySelectorAll(".nav-link")
+    ];
+
+    const prevButton = document.getElementById("prevLesson");
+    const nextButton = document.getElementById("nextLesson");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+
+    let currentLesson = 0;
+
+    // Menampilkan materi berdasarkan nomor yang dipilih.
+    function showLesson(index) {
+      if (index < 0 || index >= lessonSections.length) {
+        return;
+      }
+
+      currentLesson = index;
+
+      // Menyembunyikan materi lain dan menampilkan materi terpilih.
+      lessonSections.forEach((section, i) => {
+        section.classList.toggle("active", i === index);
+      });
+
+      // Mengubah tampilan tombol navigasi.
+      navButtons.forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+
+        if (i === index) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+
+      // Mengatur tombol sebelumnya dan berikutnya.
+      prevButton.disabled = index === 0;
+      nextButton.disabled = index === lessonSections.length - 1;
+
+      // Memperbarui indikator progres.
+      progressText.textContent =
+        `${index + 1} dari ${lessonSections.length}`;
+
+      progressFill.style.width =
+        `${((index + 1) / lessonSections.length) * 100}%`;
+
+      // Menutup sidebar setelah materi dipilih.
+      sidebar.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      // Kembali ke bagian atas halaman.
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    // Navigasi melalui daftar materi di sidebar.
+    navButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        showLesson(index);
+      });
+    });
+
+    // Tombol materi sebelumnya.
+    prevButton.addEventListener("click", () => {
+      showLesson(currentLesson - 1);
+    });
+
+    // Tombol materi berikutnya.
+    nextButton.addEventListener("click", () => {
+      showLesson(currentLesson + 1);
+    });
+
+    // Membuka dan menutup menu sidebar pada perangkat mobile.
+    menuToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Menutup sidebar jika pengguna mengeklik area di luar menu.
+    document.addEventListener("click", (event) => {
+      if (
+        window.innerWidth <= 700 &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        sidebar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Menampilkan materi pertama saat halaman dibuka.
+    showLesson(0);
+  </script>
+
+</body>
+</html>
